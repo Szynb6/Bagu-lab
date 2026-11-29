@@ -214,7 +214,7 @@ async function submit() {
 
 const specs = [
   { label: '核心模块', value: '10 卷' },
-  { label: '精选真题', value: '629 道' },
+  { label: '精选真题', value: '641 道' },
   { label: '架构图解', value: '159 张' },
   { label: '交互式原理推演', value: '91 组' },
 ]
