@@ -292,7 +292,7 @@ async function onToggleStar(q: QuestionItem) {
               "
               @click="selectChapter(m.slug, ch.id)"
             >
-              <span class="truncate">{{ ch.title.replace(/^第[一二三四五六七八九十]+(?:篇|部分)[：:]\s*/, '') }}</span>
+              <span class="truncate">{{ ch.title.replace(/^第\s*[一二三四五六七八九十百零〇两\d]+\s*(?:篇|部分)\s*[：:]\s*/, '') }}</span>
               <span class="ml-auto shrink-0 font-mono text-[11px] tabular-nums text-[var(--text-muted)]">{{ ch.questionCount }}</span>
             </button>
           </div>

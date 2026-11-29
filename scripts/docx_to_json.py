@@ -1,8 +1,8 @@
 ﻿"""
-将 d:\\八股 下的 9 份双区 Word 面试笔记解析为结构化 JSON 题库（供生成 Flyway 迁移 SQL 或导入脚本使用）。
+将 d:\\八股 下的双区 Word 面试笔记解析为结构化 JSON 题库（供生成 Flyway 迁移 SQL 或导入脚本使用）。
 
 输出（默认输出到 frontend/public，也可通过 --out-dir 指定临时目录）：
-  {out_dir}/data/modules.json              9 大模块元信息 + 篇目
+  {out_dir}/data/modules.json              模块元信息 + 篇目
   {out_dir}/data/questions/{slug}.json     单模块题目（含 :::interview / :::pitfall / :::followup / :::explain-divider）
   {out_dir}/images/{slug}/*.png            题目引用的原理图
   scripts/parse_report.json                解析统计报告
@@ -35,10 +35,11 @@ MODULES = [
     ('08', '08-network', '计算机网络', 'globe'),
     ('09', '09-os', '操作系统', 'monitor'),
     ('10', '10-ai-app', 'AI 应用开发', 'sparkles'),
+    ('11', '11-leetcode', '力扣算法题', 'code'),
 ]
 
 Q_RE = re.compile(r'^Q(\d+)\s*【\s*(P[012])[^】]*】\s*(.+)$')
-CH_RE = re.compile(r'^第[一二三四五六七八九十]+(?:篇|部分)\s*[：:]\s*(.+)$')
+CH_RE = re.compile(r'^第\s*[一二三四五六七八九十百零〇两\d]+\s*(?:篇|部分)\s*[：:]\s*(.+)$')
 CODE_FONTS = ('Consolas', 'Courier New', 'JetBrains Mono', 'Menlo', 'Monaco')
 
 
@@ -489,7 +490,7 @@ def parse_all(src: Path, out_dir: Path, write_report: bool = True):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='解析 d:\\八股 9 份 Word 笔记为 JSON')
+    ap = argparse.ArgumentParser(description='解析 d:\\八股 Word 笔记为 JSON')
     ap.add_argument('pos_src', nargs='?', default=r'd:\八股', help='源 Word 目录（位置参数兼容旧用法）')
     ap.add_argument('--src', default=None, help='源 Word 目录')
     ap.add_argument('--out-dir', default=str(ROOT / 'frontend' / 'public'), help='输出根目录（含 data/ 与 images/）')

@@ -560,7 +560,7 @@ onBeforeUnmount(() => {
                 {{ currentModule.title }}
               </span>
               <span v-if="currentChapterTitle" class="hidden truncate text-[var(--text-muted)] sm:inline">
-                {{ currentChapterTitle.replace(/^第[一二三四五六七八九十]+(?:篇|部分)[：:]\s*/, '') }}
+                {{ currentChapterTitle.replace(/^第\s*[一二三四五六七八九十百零〇两\d]+\s*(?:篇|部分)\s*[：:]\s*/, '') }}
               </span>
 
               <span class="ml-auto flex items-center gap-2">

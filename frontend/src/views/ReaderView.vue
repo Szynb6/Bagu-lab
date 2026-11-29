@@ -533,7 +533,7 @@ async function onToggleStar(q: QuestionWithProgress) {
         <nav class="max-h-[calc(100vh-12rem)] space-y-3 overflow-y-auto overscroll-contain p-3 text-xs" aria-label="章节大纲">
           <div v-for="ch in groupedChapters" :key="ch.id">
             <p class="mb-1 truncate px-2 font-semibold text-[var(--text-primary)]">
-              {{ ch.title.replace(/^第[一二三四五六七八九十]+(?:篇|部分)[：:]\s*/, '') }}
+              {{ ch.title.replace(/^第\s*[一二三四五六七八九十百零〇两\d]+\s*(?:篇|部分)\s*[：:]\s*/, '') }}
             </p>
             <div class="space-y-0.5">
               <button

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { BookOpen, Coffee, Cpu, Database, GitBranch, Globe, Leaf, Monitor, Shapes, Sparkles, Zap } from 'lucide-vue-next'
+import { BookOpen, Code, Coffee, Cpu, Database, GitBranch, Globe, Leaf, Monitor, Shapes, Sparkles, Zap } from 'lucide-vue-next'
 
 const props = defineProps<{
   icon: string
@@ -20,6 +20,7 @@ const icons = {
   globe: Globe,
   monitor: Monitor,
   sparkles: Sparkles,
+  code: Code,
 }
 
 const codeNum = computed(() => {
